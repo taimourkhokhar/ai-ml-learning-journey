@@ -16,7 +16,19 @@ t="abcde"
 #         print(i)
 #     else:
 #         print("")
-slen=len(s)
-tlen=len(t)
-minimum=min(slen,tlen)
-print(t[minimum:])
+# slen=len(s)
+# tlen=len(t)
+# minimum=min(slen,tlen)
+# print(t[minimum:])
+
+
+
+# Input: nums = [3,0,1]
+
+# Output: 2
+
+# nums=[3,0,1]
+# len1=len(nums)
+# for i in range(0,len1+1):
+#     if i not in nums:
+#         print(i)
