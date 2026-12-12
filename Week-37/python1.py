@@ -22,16 +22,45 @@
 
 
 
-from collections import Counter
+# from collections import Counter
 
 
-class Solution:
-    def findLHS(self, nums: list[int]) -> int:
-        freq = Counter(nums)
-        best = 0
+# class Solution:
+#     def findLHS(self, nums: list[int]) -> int:
+#         freq = Counter(nums)
+#         best = 0
 
-        for x, count in freq.items():
-            if x + 1 in freq:
-                best = max(best, count + freq[x + 1])
+#         for x, count in freq.items():
+#             if x + 1 in freq:
+#                 best = max(best, count + freq[x + 1])
 
-        return best
+#         return best
+
+
+
+
+# Input: nums = [1,3,2,2,5,2,3,7]
+
+# Output: 5
+
+# Explanation:
+
+# The longest harmonious subsequence is [3,2,2,2,3].
+
+
+nums = [1,2,3,4]
+d = {}
+for x in nums:
+    if x in d:
+        d[x] = d[x] + 1
+    else:
+        d[x] = 1
+
+ans = 0
+for x in d:
+    if x + 1 in d:
+        total = d[x] + d[x + 1]
+        if total > ans:
+            ans = total
+
+print(ans)  # 5
