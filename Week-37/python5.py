@@ -1,37 +1,54 @@
+# # # class Solution:
+# # #     def reverseWords(self, s: str) -> str:
+# # #         return " ".join(s.split()[::-1])
+
+
 # # class Solution:
-# #     def reverseWords(self, s: str) -> str:
-# #         return " ".join(s.split()[::-1])
+# #     def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+# #         """
+# #         Do not return anything, modify nums1 in-place instead.
+# #         """
+# #         p1 = m - 1          # Last valid element in nums1
+# #         p2 = n - 1          # Last element in nums2
+# #         p = m + n - 1       # Last position in nums1
+
+# #         while p2 >= 0:
+# #             if p1 >= 0 and nums1[p1] > nums2[p2]:
+# #                 nums1[p] = nums1[p1]
+# #                 p1 -= 1
+# #             else:
+# #                 nums1[p] = nums2[p2]
+# #                 p2 -= 1
+# #             p -= 1
+
 
 
 # class Solution:
-#     def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+#     def moveZeroes(self, nums: list[int]) -> None:
 #         """
-#         Do not return anything, modify nums1 in-place instead.
+#         Do not return anything, modify nums in-place instead.
 #         """
-#         p1 = m - 1          # Last valid element in nums1
-#         p2 = n - 1          # Last element in nums2
-#         p = m + n - 1       # Last position in nums1
+#         insert_pos = 0
 
-#         while p2 >= 0:
-#             if p1 >= 0 and nums1[p1] > nums2[p2]:
-#                 nums1[p] = nums1[p1]
-#                 p1 -= 1
+#         for i in range(len(nums)):
+#             if nums[i] != 0:
+#                 if i != insert_pos:
+#                     nums[insert_pos], nums[i] = nums[i], nums[insert_pos]
+#                 insert_pos += 1
+
+# class Solution:
+#     def maxArea(self, height: list[int]) -> int:
+#         left, right = 0, len(height) - 1
+#         max_area = 0
+
+#         while left < right:
+#             width = right - left
+#             current_height = min(height[left], height[right])
+#             max_area = max(max_area, width * current_height)
+
+#             if height[left] < height[right]:
+#                 left += 1
 #             else:
-#                 nums1[p] = nums2[p2]
-#                 p2 -= 1
-#             p -= 1
+#                 right -= 1
 
-
-
-class Solution:
-    def moveZeroes(self, nums: list[int]) -> None:
-        """
-        Do not return anything, modify nums in-place instead.
-        """
-        insert_pos = 0
-
-        for i in range(len(nums)):
-            if nums[i] != 0:
-                if i != insert_pos:
-                    nums[insert_pos], nums[i] = nums[i], nums[insert_pos]
-                insert_pos += 1
+#         return max_area
